@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS Cafe - المنيو الرئيسي</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background-color: #1a1a1a; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .hero-section { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/images/bg.jpg'); background-size: cover; padding: 60px 0; text-align: center; }
+        .logo { max-width: 120px; height: auto; margin-bottom: 15px; border-radius: 50%; }
+        .category-title { color: #ffc107; border-bottom: 2px solid #ffc107; padding-bottom: 5px; margin-top: 30px; margin-bottom: 20px; }
+        .product-card { background-color: #2a2a2a; border: 1px solid #3d3d3d; border-radius: 10px; transition: transform 0.2s; }
+        .product-card:hover { transform: scale(1.02); }
+        .price-badge { background-color: #ffc107; color: #000000; font-weight: bold; font-size: 1.1rem; padding: 5px 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="hero-section">
+    <div class="container">
+        <img src="/images/logo.png" alt="SOS Cafe Logo" class="logo" onerror="this.style.display='none'">
+        <h1 class="display-4 fw-bold">SOS Cafe & Bakery</h1>
+        <p class="lead text-muted">أصلي وطازج.. جرب المزاج الحقيقي</p>
+        <a href="/admin" class="btn btn-sm btn-outline-warning mt-2">دخول الإدارة</a>
+    </div>
+    </nav>
+
+    <div class="container pb-5">
+
+        <h3 class="category-title">HOT DRENK</h3>
+        <div class="row g-3">
+            <div th:each="item : ${items}" th:if="${item.category == 'HOT_DRENK'}" class="col-md-6 col-lg-4">
+                <div class="product-card p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 th:text="${item.title}" class="mb-1 fw-bold">اسم المشروب</h5>
+                        <small th:text="${item.description}" class="text-muted">الوصف</small>
+                    </div>
+                    <span th:text="${item.price} + ' ج.م'" class="price-badge">10.00</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">HOT COFFEE</h3>
+        <div class="row g-3">
+            <div th:each="item : ${items}" th:if="${item.category == 'HOT_COFFEE'}" class="col-md-6 col-lg-4">
+                <div class="product-card p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 th:text="${item.title}" class="mb-1 fw-bold">اسم المشروب</h5>
+                    </div>
+                    <span th:text="${item.price} + ' ج.م'" class="price-badge">20.00</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">ICE COFFEE</h3>
+        <div class="row g-3">
+            <div th:each="item : ${items}" th:if="${item.category == 'ICE_COFFEE'}" class="col-md-6 col-lg-4">
+                <div class="product-card p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 th:text="${item.title}" class="mb-1 fw-bold">اسم المشروب</h5>
+                    </div>
+                    <span th:text="${item.price} + ' ج.م'" class="price-badge">30.00</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">ميلك تشيك</h3>
+        <div class="row g-3">
+            <div th:each="item : ${items}" th:if="${item.category == 'ميلك_تشيك'}" class="col-md-6 col-lg-4">
+                <div class="product-card p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 th:text="${item.title}" class="mb-1 fw-bold">اسم الصنف</h5>
+                    </div>
+                    <span th:text="${item.price} + ' ج.م'" class="price-badge">40.00</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">BAKERY</h3>
+        <div class="row g-3">
+            <div th:each="item : ${items}" th:if="${item.category == 'BAKERY'}" class="col-md-6 col-lg-4">
+                <div class="product-card p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 th:text="${item.title}" class="mb-1 fw-bold">اسم الصنف</h5>
+                    </div>
+                    <span th:text="${item.price} + ' ج.م'" class="price-badge">30.00</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
